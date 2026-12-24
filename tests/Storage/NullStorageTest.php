@@ -54,6 +54,15 @@ class NullStorageTest extends PlatineTestCase
         $this->assertTrue($ac->close());
     }
 
+    public function testCreateSid(): void
+    {
+        $cfg = $this->getMockInstance(Configuration::class);
+
+        $ac = new NullStorage($cfg);
+
+        $this->assertEquals(16, strlen($ac->create_sid()));
+    }
+
     public function testGc(): void
     {
         $cfg = $this->getMockInstance(Configuration::class);

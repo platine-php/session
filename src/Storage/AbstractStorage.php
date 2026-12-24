@@ -48,6 +48,7 @@ declare(strict_types=1);
 namespace Platine\Session\Storage;
 
 use Platine\Session\Configuration;
+use Platine\Stdlib\Helper\Str;
 use SessionHandlerInterface;
 use SessionUpdateTimestampHandlerInterface;
 
@@ -79,6 +80,15 @@ abstract class AbstractStorage implements SessionHandlerInterface, SessionUpdate
     public function open(string $path, string $name): bool
     {
         return true;
+    }
+
+    /**
+     * {@inheritdoc}
+     * @see SessionHandlerInterface
+     */
+    public function create_sid(): string
+    {
+        return Str::uniqId(16);
     }
 
     /**
